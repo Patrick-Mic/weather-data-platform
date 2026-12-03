@@ -1,0 +1,11 @@
+# virtual environment
+.venv/
+
+# python
+__pycache__/
+*.pd[cod]
+
+# packaging
+*.egg-info/
+build/
+dist/
