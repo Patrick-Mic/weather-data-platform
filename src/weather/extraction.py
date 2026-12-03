@@ -19,7 +19,17 @@ def fetch_weather_data(api_url, weather_params):
     response = requests.get(api_url, params=weather_params)
 
     # testing if all is fine
-    response.raise_for_status()
+    try:
+         response.raise_for_status()
+    except response.exceptions.ConnectionError as e:
+        print(f"connection error: {e}")
+    except response.exceptions.HTTPError as e:
+        if e == 429:
+            print(f"HTTP {e}: exceeded daily API limit")
+        else:
+            print(f"Request error: {e}")
+    except response.exceptions.Timeout as e:
+        print(f"Timeout error: {e}. Try it again later!")
 
     # parse response
     parsed_response = response.json()
